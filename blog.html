@@ -1,0 +1,42 @@
+---
+permalink: /blog/
+title: Blog
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Technical notes by Millz Zhang.">
+  <title>Blog | Millz Zhang</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="https://github.com/Millzapku.png?size=64">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="wordmark" href="/">Millz Zhang<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="/">Home</a><a href="/#research">Research</a><a href="/#projects">Projects</a><a class="active" aria-current="page" href="/blog/">Blog</a><a href="/cv.html">CV</a>
+    </nav>
+  </div></header>
+  <main id="main" class="reading-page">
+    <h1 class="page-title">Notes</h1>
+    <p class="page-subtitle">Technical notes on machine learning, computer science, and physics.</p>
+    {% if site.posts.size > 0 %}
+    <ul class="post-list">
+      {% for post in site.posts %}
+      <li>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %d, %Y" }}</time>
+        <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+        {% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+      <p class="empty-state">No posts yet. Check back soon.</p>
+    {% endif %}
+  </main>
+  <footer class="site-footer"><span>© 2026 Millz Zhang</span><a href="mailto:millza@stu.pku.edu.cn">Contact</a></footer>
+</body>
+</html>

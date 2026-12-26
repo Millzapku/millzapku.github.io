@@ -1,0 +1,17 @@
+title: Millz Zhang
+description: Personal homepage of Millz Zhang, Physics at Peking University.
+url: "https://millzapku.github.io"
+baseurl: ""
+markdown: kramdown
+permalink: /blog/:year/:month/:day/:title/
+timezone: Asia/Shanghai
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
